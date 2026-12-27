@@ -164,7 +164,7 @@ button:focus-visible{outline:4px solid #ffd23f;outline-offset:3px}
     <button class="chip ib" id="bpause" aria-label="Pause"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1.5" fill="currentColor"/><rect x="14" y="4" width="5" height="16" rx="1.5" fill="currentColor"/></svg></button>
     <div class="chip" id="hpbox"><div id="hpbar"><i id="hpfill"></i></div><span id="hptxt">250</span></div>
   </div>
-  <div class="chip" id="sc"><span class="b" id="sb">0</span><span id="time">4:00</span><span class="r" id="sr">0</span></div>
+  <div class="chip" id="sc"><span class="b" id="sb">0</span><span id="time">15:00</span><span class="r" id="sr">0</span></div>
   <div id="goal"></div>
   <div id="tr"><div class="chip" id="wpn"><b id="wname"></b><span id="ammo"></span></div><div id="feed"></div></div>
   <div id="wbar"></div>
@@ -221,20 +221,20 @@ button:focus-visible{outline:4px solid #ffd23f;outline-offset:3px}
 {
 const $=id=>document.getElementById(id);
 const L={
-de:{lead:'Du bist Team Blau, die Gegner sind Team Rot! Erwische sie, bevor sie dich erwischen. Wer zuerst 25 Punkte hat oder nach 4 Minuten vorne liegt, gewinnt. Mit Dings und Goldbarren kaufst du neue Waffen.',shop:'Shop',shopLead:'Kaufe Waffen mit Dings und Goldbarren. Dings bekommst du für jeden Gegner, den du erwischst, Goldbarren für jeden Sieg. Alles nur Spielgeld!',buy:'Kaufen',owned:'Gekauft',back2:'Zurück',dings:'Dings',gold:'Goldbarren',earned:'Verdient:',dmgL:'Schaden',rateL:'Tempo',magL:'Magazin',chooseMap:'Wähle dein Level',diff:'Schwierigkeit',easy:'Leicht',med:'Mittel',hard:'Schwer',play:'Spielen!',
+de:{lead:'Du bist Team Blau, die Gegner sind Team Rot! Erwische sie, bevor sie dich erwischen. Wer zuerst 100 Punkte hat oder nach 15 Minuten vorne liegt, gewinnt. Mit Dings und Goldbarren kaufst du neue Waffen.',shop:'Shop',shopLead:'Kaufe Waffen mit Dings und Goldbarren. Dings bekommst du für jeden Gegner, den du erwischst, Goldbarren für jeden Sieg. Alles nur Spielgeld!',buy:'Kaufen',owned:'Gekauft',back2:'Zurück',dings:'Dings',gold:'Goldbarren',earned:'Verdient:',dmgL:'Schaden',rateL:'Tempo',magL:'Magazin',chooseMap:'Wähle dein Level',diff:'Schwierigkeit',easy:'Leicht',med:'Mittel',hard:'Schwer',play:'Spielen!',
  h1:'Links: Daumen ziehen zum Laufen',h2:'Rechts: wischen zum Umschauen und Zielen',h3:'Roter Knopf: schießen',h4:'Unten: gekaufte Waffe wählen. Bei der Sniper hilft Zoom',
  keys:'Am Computer: WASD laufen, Maus zielen, Klick schießen, Leertaste springen, 1 bis 6 Waffe, R nachladen, rechte Maustaste oder E zoomen, Esc Pause',
  blue:'Blau',red:'Rot',you:'Du',reload:'Lädt nach…',elim:'Erwischt!',head:'Kopftreffer!',outby:'Erwischt von {n}',back:'Zurück in {s} …',
  winB:'Team Blau gewinnt!',winR:'Team Rot gewinnt!',draw:'Unentschieden!',best:'Bester Spieler: {n}',name:'Name',elims:'Erwischt',outs:'Ausgeschieden',again:'Nochmal',menu:'Menü',pause:'Pause',resume:'Weiter',
- jump:'Springen',zoom:'Zoom',rl:'Laden',fire:'Feuer',lang:'Italiano',goal:'Erstes Team mit 25 Punkten gewinnt',won:'Gewonnen',
+ jump:'Springen',zoom:'Zoom',rl:'Laden',fire:'Feuer',lang:'Italiano',goal:'Erstes Team mit 100 Punkten gewinnt',won:'Gewonnen',
  pistol:'Pistole',smg:'Maschinenpistole',rifle:'Sturmgewehr',shotgun:'Schrotflinte',sniper:'Sniper',minigun:'Minigun',
  park:'Stadtpark',parkD:'Bunte Kisten, für alle Waffen',desert:'Wüstencamp',desertD:'Weit offen, super für die Sniper',snow:'Schneefestung',snowD:'Mauern und Ecken zum Verstecken',ware:'Lagerhalle',wareD:'Eng und schnell, ideal für die Schrotflinte'},
-it:{lead:'Tu sei la squadra Blu, gli avversari sono i Rossi! Colpiscili prima che colpiscano te. Vince chi arriva prima a 25 punti o è in vantaggio dopo 4 minuti. Con i Dings e i lingotti compri nuove armi.',shop:'Negozio',shopLead:'Compra armi con Dings e lingotti d\'oro. Ricevi Dings per ogni avversario colpito e un lingotto per ogni vittoria. È solo denaro del gioco!',buy:'Compra',owned:'Comprato',back2:'Indietro',dings:'Dings',gold:'Lingotti',earned:'Guadagnato:',dmgL:'Danno',rateL:'Velocità',magL:'Caricatore',chooseMap:'Scegli il livello',diff:'Difficoltà',easy:'Facile',med:'Media',hard:'Difficile',play:'Gioca!',
+it:{lead:'Tu sei la squadra Blu, gli avversari sono i Rossi! Colpiscili prima che colpiscano te. Vince chi arriva prima a 100 punti o è in vantaggio dopo 15 minuti. Con i Dings e i lingotti compri nuove armi.',shop:'Negozio',shopLead:'Compra armi con Dings e lingotti d\'oro. Ricevi Dings per ogni avversario colpito e un lingotto per ogni vittoria. È solo denaro del gioco!',buy:'Compra',owned:'Comprato',back2:'Indietro',dings:'Dings',gold:'Lingotti',earned:'Guadagnato:',dmgL:'Danno',rateL:'Velocità',magL:'Caricatore',chooseMap:'Scegli il livello',diff:'Difficoltà',easy:'Facile',med:'Media',hard:'Difficile',play:'Gioca!',
  h1:'Sinistra: trascina il pollice per camminare',h2:'Destra: scorri per guardarti intorno e mirare',h3:'Pulsante rosso: spara',h4:"In basso: scegli l'arma. Con lo sniper usa lo zoom",
  keys:'Al computer: WASD per camminare, mouse per mirare, clic per sparare, spazio per saltare, da 1 a 6 arma, R ricarica, tasto destro o E zoom, Esc pausa',
  blue:'Blu',red:'Rossi',you:'Tu',reload:'Ricarica…',elim:'Preso!',head:'Colpo in testa!',outby:'Preso da {n}',back:'Torni tra {s} …',
  winB:'Vince la squadra Blu!',winR:'Vince la squadra Rossa!',draw:'Pareggio!',best:'Miglior giocatore: {n}',name:'Nome',elims:'Presi',outs:'Eliminato',again:'Ancora',menu:'Menu',pause:'Pausa',resume:'Continua',
- jump:'Salta',zoom:'Zoom',rl:'Ricarica',fire:'Fuoco',lang:'Deutsch',goal:'Vince la prima squadra a 25 punti',won:'Vinto',
+ jump:'Salta',zoom:'Zoom',rl:'Ricarica',fire:'Fuoco',lang:'Deutsch',goal:'Vince la prima squadra a 100 punti',won:'Vinto',
  pistol:'Pistola',smg:'Mitraglietta',rifle:"Fucile d'assalto",shotgun:'Fucile a pompa',sniper:'Sniper',minigun:'Minigun',
  park:'Parco cittadino',parkD:'Casse colorate, per tutte le armi',desert:'Campo nel deserto',desertD:'Spazi aperti, perfetto per lo sniper',snow:'Fortezza di neve',snowD:'Muri e angoli per nascondersi',ware:'Magazzino',wareD:'Stretto e veloce, ideale per il fucile a pompa'}};
 let lang='de';try{lang=localStorage.getItem('ba-lang')||'de'}catch(e){}
@@ -575,7 +575,7 @@ function shotSnd(id,vol){
 function tone(f,d,type,v,f2,del){if(!AC)return;const t=AC.currentTime+(del||0),o=AC.createOscillator(),g=AC.createGain();o.type=type||'square';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v||.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02)}
 
 /* ---------- Spielzustand ---------- */
-let state='menu',score=[0,0],timeLeft=240,last=performance.now(),clock=0;
+let state='menu',score=[0,0],timeLeft=900,last=performance.now(),clock=0;
 const input={mx:0,mz:0,fire:false,zoom:false,jump:false};const keys={};
 let yawV=0,pitchV=0;
 
@@ -583,7 +583,7 @@ function newMatch(){
  initAudio();if(AC&&AC.state==='suspended')AC.resume();
  for(const c of chars)scene.remove(c.m.root);chars=[];fx.splice(0).forEach(f=>scene.remove(f.o));
  buildMap(MAPS[mapIx]);
- score=[0,0];timeLeft=240;
+ score=[0,0];timeLeft=900;
  const mk=(team,name,isP)=>{const c={team,name,isPlayer:isP,m:makeChar(team,name,isP),ammo:{},cool:0,reload:0,elims:0,outs:0,wi:2,strafe:1,think:0,resp:0};chars.push(c);return c};
  player=mk(0,tr('you'),true);setWeapon(player,Math.max(...owned.map(id=>WI[id])));earned={d:0,g:0};
  NAMES[0].forEach(n=>mk(0,n));NAMES[1].forEach(n=>mk(1,n));
@@ -612,7 +612,7 @@ function eliminate(v,a,head){
  f.children[0].textContent=a.name;f.children[1].textContent=v.name;$('feed').prepend(f);while($('feed').children.length>5)$('feed').lastChild.remove();setTimeout(()=>f.remove(),5000);
  if(a.isPlayer){hitmark(true);show(head?tr('head'):tr('elim'));const gain=head?15:10;earn(gain,0);const dp=$('dpop');dp.textContent='+'+gain+' '+tr('dings');dp.className='';void dp.offsetWidth;dp.className='go';[660,880,1320].forEach((q,i)=>tone(q,.1,'triangle',.08,0,i*.06))}
  if(v.isPlayer){$('deadby').textContent=tr('outby',{n:a.name});$('dead').classList.remove('hidden');input.zoom=false;tone(300,.5,'triangle',.08,120)}
- if(score[a.team]>=25)endMatch();
+ if(score[a.team]>=100)endMatch();
 }
 function hitmark(k){const h=$('hitm');h.className='';void h.offsetWidth;h.className=k?'on kill':'on'}
 function show(s){const m=$('msg');m.textContent=s;m.className='';void m.offsetWidth;m.className='go'}
