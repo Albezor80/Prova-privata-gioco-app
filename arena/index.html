@@ -756,7 +756,7 @@ function burst(p,cols,n,sp){
 const drops=[],temp=new Set(),has=id=>owned.includes(id)||temp.has(id);
 function dropGun(v){const w=WP[v.wi];if(w.id==='pistol')return;const o=new THREE.Group();const gm=makeGun(w,v.team);gm.scale.setScalar(1.5);gm.position.z=-w.len*.75;o.add(gm);
  const ring=new THREE.Mesh(new THREE.RingGeometry(.55,.7,28),new THREE.MeshBasicMaterial({color:0xffd23f,transparent:true,opacity:.8,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=-.55;o.add(ring);
- o.position.set(v.x,v.y+.65,v.z);scene.add(o);drops.push({id:w.id,o,ring,x:v.x,y:v.y,z:v.z,life:25})}
+ o.position.set(v.x,v.y+.65,v.z);scene.add(o);drops.push({id:w.id,o,ring,x:v.x,y:v.y,z:v.z,life:Infinity});if(drops.length>40){const d=drops.shift();scene.remove(d.o)}}
 function updDrops(dt){const p=player;
  for(let i=drops.length-1;i>=0;i--){const d=drops[i];d.life-=dt;d.o.rotation.y+=dt*1.8;d.o.position.y=d.y+.65+Math.sin(clock*3+i)*.08;d.ring.material.opacity=.5+Math.sin(clock*6)*.3;
   const near=p.alive&&Math.hypot(p.x-d.x,p.z-d.z)<1.1&&Math.abs(p.y-d.y)<1.5;
